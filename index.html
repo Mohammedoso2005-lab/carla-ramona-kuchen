@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Carla & Ramona – Kuchen, Torten & Kekse</title>
+  <meta name="description" content="Hausgemachte Kuchen, Torten & Kekse – frisch auf Bestellung. Carla Ciuflea & Ramona Ciuflea." />
+
+  <style>
+    :root{
+      --bg:#fff7fb;
+      --card:#ffffff;
+      --text:#1f2430;
+      --muted:#6b7280;
+      --brand:#ff4d8d;
+      --brand2:#ffb3c8;
+      --ring: rgba(255,77,141,.25);
+      --shadow: 0 14px 35px rgba(18, 18, 18, .10);
+      --radius: 18px;
+      --max: 1150px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 10% 0%, #ffe3ee 0%, transparent 60%),
+                  radial-gradient(900px 500px at 90% 10%, #ffe7d6 0%, transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* Layout */
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 18px;}
+    .topbar{
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(255, 247, 251, .75);
+      border-bottom: 1px solid rgba(0,0,0,.06);
+    }
+    .topbar-inner{
+      max-width:var(--max); margin:0 auto;
+      display:flex; align-items:center; justify-content:space-between;
+      padding: 12px 18px;
+      gap: 12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; min-width: 200px;
+    }
+    .logo{
+      width:40px; height:40px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      box-shadow: 0 10px 22px rgba(255,77,141,.25);
+      display:grid; place-items:center; color:white; font-weight:900;
+      letter-spacing:-.02em;
+    }
+    .brand strong{display:block; font-size:14px}
+    .brand span{display:block; font-size:12px; color:var(--muted); margin-top:1px}
+
+    nav{
+      display:flex; align-items:center; gap: 10px; flex-wrap: wrap;
+      justify-content:flex-end;
+    }
+    .pill{
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.7);
+      border: 1px solid rgba(0,0,0,.07);
+      font-size: 13px;
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+      user-select:none;
+    }
+    .pill:hover{transform: translateY(-1px); box-shadow: 0 10px 20px rgba(0,0,0,.08); border-color: rgba(255,77,141,.35)}
+
+    /* Hero */
+    .hero{
+      padding: 34px 0 8px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .hero-card{
+      background: linear-gradient(135deg, rgba(255,77,141,.16), rgba(255,179,200,.16));
+      border: 1px solid rgba(255,77,141,.18);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position: relative;
+    }
+    .hero-card:before{
+      content:"";
+      position:absolute; inset:-120px -80px auto auto;
+      width: 260px; height: 260px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,77,141,.35), transparent 60%);
+      transform: rotate(12deg);
+      border-radius: 999px;
+      pointer-events:none;
+    }
+    .hero h1{
+      margin: 0 0 8px;
+      font-size: clamp(28px, 3.3vw, 44px);
+      line-height:1.1;
+      letter-spacing:-.02em;
+    }
+    .hero p{
+      margin: 0 0 14px;
+      color: rgba(31,36,48,.82);
+      font-size: 15px;
+      max-width: 58ch;
+    }
+    .cta-row{
+      display:flex; gap: 10px; flex-wrap: wrap;
+      align-items:center;
+      margin-top: 16px;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap: 9px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,.08);
+      background: rgba(255,255,255,.85);
+      box-shadow: 0 10px 24px rgba(0,0,0,.08);
+      font-weight: 700;
+      font-size: 14px;
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    }
+    .btn:hover{transform: translateY(-1px); box-shadow: 0 16px 28px rgba(0,0,0,.12); border-color: rgba(255,77,141,.35)}
+    .btn.primary{
+      background: linear-gradient(135deg, var(--brand), #ff7aa8);
+      color: white;
+      border-color: rgba(255,77,141,.35);
+      box-shadow: 0 18px 40px rgba(255,77,141,.24);
+    }
+    .badge{
+      display:inline-flex; gap: 8px; flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .tag{
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.75);
+      border: 1px solid rgba(0,0,0,.06);
+      color: rgba(31,36,48,.78);
+    }
+
+    .hero-side{
+      display:grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 18px;
+    }
+    .mini{
+      background: rgba(255,255,255,.85);
+      border: 1px solid rgba(0,0,0,.07);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 168px;
+    }
+    .mini .text{
+      padding: 16px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap: 6px;
+    }
+    .mini h3{margin:0; font-size: 16px; letter-spacing:-.01em}
+    .mini p{margin:0; font-size: 13px; color: var(--muted)}
+    .mini .img{
+      background-size: cover;
+      background-position:center;
+      min-height: 168px;
+    }
+
+    /* Section */
+    section{padding: 26px 0}
+    .section-head{
+      display:flex; align-items: flex-end; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+      margin: 18px 0 12px;
+    }
+    .section-head h2{
+      margin:0;
+      font-size: 22px;
+      letter-spacing:-.02em;
+    }
+    .section-head .sub{
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 70ch;
+    }
+
+    /* Filters */
+    .filters{
+      display:flex; gap: 10px; flex-wrap: wrap;
+      margin: 10px 0 0;
+    }
+    .chip{
+      cursor:pointer;
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.9);
+      border: 1px solid rgba(0,0,0,.07);
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform .12s ease, border-color .15s ease, box-shadow .15s ease;
+      user-select:none;
+    }
+    .chip:hover{transform: translateY(-1px); border-color: rgba(255,77,141,.35); box-shadow: 0 10px 18px rgba(0,0,0,.07)}
+    .chip.active{
+      background: linear-gradient(135deg, rgba(255,77,141,.16), rgba(255,179,200,.18));
+      border-color: rgba(255,77,141,.35);
+      box-shadow: 0 14px 30px rgba(255,77,141,.12);
+    }
+
+    /* Grid / Cards */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .card{
+      background: rgba(255,255,255,.9);
+      border: 1px solid rgba(0,0,0,.07);
+      border-radius: var(--radius);
+      overflow:hidden;
+      box-shadow: var(--shadow);
+      display:flex;
+      flex-direction:column;
+      min-height: 100%;
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    }
+    .card:hover{transform: translateY(-2px); border-color: rgba(255,77,141,.35); box-shadow: 0 20px 40px rgba(0,0,0,.12)}
+    .card .photo{
+      aspect-ratio: 4 / 3;
+      background-size: cover;
+      background-position: center;
+    }
+    .card .body{
+      padding: 14px;
+      display:flex;
+      flex-direction:column;
+      gap: 8px;
+      flex: 1;
+    }
+    .card h3{
+      margin:0;
+      font-size: 15px;
+      letter-spacing:-.01em;
+    }
+    .card p{
+      margin:0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .meta{
+      margin-top:auto;
+      display:flex;
+      justify-content: space-between;
+      align-items:center;
+      gap: 10px;
+      padding-top: 8px;
+    }
+    .price{
+      font-weight: 900;
+      color: rgba(31,36,48,.9);
+      font-size: 14px;
+    }
+    .mini-tag{
+      font-size: 12px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,0,0,.07);
+      background: rgba(255,255,255,.8);
+      color: rgba(31,36,48,.75);
+    }
+
+    /* Info blocks */
+    .info{
+      display:grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+      margin-top: 8px;
+    }
+    .info .box{
+      background: rgba(255,255,255,.9);
+      border: 1px solid rgba(0,0,0,.07);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+    .box strong{display:block; margin-bottom:6px}
+    .box span{color: var(--muted); font-size: 13px}
+
+    /* Contact */
+    .contact{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .contact .panel{
+      background: rgba(255,255,255,.9);
+      border: 1px solid rgba(0,0,0,.07);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+    .field{
+      display:flex; flex-direction:column; gap: 6px; margin-top: 10px;
+    }
+    label{font-size: 12px; color: var(--muted); font-weight: 700}
+    input, textarea{
+      padding: 12px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,.10);
+      outline: none;
+      background: rgba(255,255,255,.95);
+      font: inherit;
+    }
+    input:focus, textarea:focus{box-shadow: 0 0 0 4px var(--ring); border-color: rgba(255,77,141,.45)}
+    textarea{min-height: 110px; resize: vertical}
+
+    .footer{
+      margin-top: 26px;
+      border-top: 1px solid rgba(0,0,0,.06);
+      padding: 18px 0 26px;
+      color: rgba(31,36,48,.75);
+      font-size: 13px;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns: 1fr; }
+      .hero-side{grid-template-rows: auto; grid-template-columns: 1fr 1fr;}
+      .grid{grid-template-columns: repeat(3, 1fr);}
+      .info{grid-template-columns: 1fr 1fr;}
+      .contact{grid-template-columns: 1fr;}
+    }
+    @media (max-width: 640px){
+      .topbar-inner{gap: 10px;}
+      nav{justify-content:flex-start}
+      .hero-card{padding: 18px}
+      .hero-side{grid-template-columns: 1fr;}
+      .grid{grid-template-columns: repeat(2, 1fr);}
+      .info{grid-template-columns: 1fr;}
+    }
+    @media (max-width: 420px){
+      .grid{grid-template-columns: 1fr;}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <div class="logo">CR</div>
+        <div>
+          <strong>Carla & Ramona</strong>
+          <span>Kuchen • Torten • Kekse</span>
+        </div>
+      </a>
+
+      <nav>
+        <a class="pill" href="#sortiment">Sortiment</a>
+        <a class="pill" href="#bestellen">Bestellen</a>
+        <a class="pill" href="#ueberuns">Über uns</a>
+        <a class="pill" href="#kontakt">Kontakt</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <main id="top" class="wrap hero">
+    <div class="hero-grid">
+      <div class="hero-card">
+        <h1>Modern, frisch & liebevoll gebacken 🍰</h1>
+        <p>
+          Hausgemachte <strong>Kuchen</strong>, <strong>Torten</strong> und <strong>Kekse</strong> für jeden Anlass:
+          Geburtstag, Hochzeit, Familienfeier oder einfach zum Genießen.
+          <br><br>
+          <strong>Inhaberinnen:</strong> Carla Ciuflea & Ramona Ciuflea
+        </p>
+
+        <div class="cta-row">
+          <a class="btn primary" href="#sortiment">🍪 Sortiment ansehen</a>
+          <a class="btn" href="#bestellen">📝 Bestellanfrage</a>
+        </div>
+
+        <div class="badge">
+          <span class="tag">✅ Ohne Zahlung (für jetzt)</span>
+          <span class="tag">📱 Optimiert für alle Handys</span>
+          <span class="tag">🎂 Individuelle Wünsche</span>
+        </div>
+      </div>
+
+      <div class="hero-side">
+        <div class="mini">
+          <div class="text">
+            <h3>Individuelle Torten</h3>
+            <p>Größe, Geschmack & Deko nach Wunsch.</p>
+          </div>
+          <div class="img" style="background-image:url('https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1200&q=80');"></div>
+        </div>
+
+        <div class="mini">
+          <div class="text">
+            <h3>Frische Kekse</h3>
+            <p>Butterkekse, Schoko, Vanille & mehr.</p>
+          </div>
+          <div class="img" style="background-image:url('https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=1200&q=80');"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- About -->
+  <section id="ueberuns" class="wrap">
+    <div class="section-head">
+      <h2>Über uns</h2>
+      <div class="sub">Wir backen mit Herz – und achten auf Geschmack, Qualität und saubere Optik.</div>
+    </div>
+
+    <div class="info">
+      <div class="box">
+        <strong>🍓 Frische Zutaten</strong>
+        <span>Wir verwenden hochwertige Zutaten und backen frisch auf Bestellung.</span>
+      </div>
+      <div class="box">
+        <strong>🎨 Wunschdesign</strong>
+        <span>Du kannst Farben, Stil und Dekoration anpassen lassen.</span>
+      </div>
+      <div class="box">
+        <strong>📦 Abholung / Lieferung</strong>
+        <span>Nach Absprache – je nach Ort und Termin.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sortiment -->
+  <section id="sortiment" class="wrap">
+    <div class="section-head">
+      <h2>Sortiment</h2>
+      <div class="sub">Tippe auf eine Kategorie, um zu filtern. (Alles läuft direkt auf der Seite – ohne extra Apps.)</div>
+      <div class="filters" id="filters">
+        <span class="chip active" data-filter="all">Alles</span>
+        <span class="chip" data-filter="torten">Torten</span>
+        <span class="chip" data-filter="kuchen">Kuchen</span>
+        <span class="chip" data-filter="kekse">Kekse</span>
+        <span class="chip" data-filter="cupcakes">Cupcakes</span>
+        <span class="chip" data-filter="desserts">Desserts</span>
+      </div>
+    </div>
+
+    <div class="grid" id="grid">
+      <!-- Torten -->
+      <article class="card" data-cat="torten">
+        <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1542826438-8b0d9a1e03b9?auto=format&fit=crop&w=1200&q=80');"></div>
+        <div class="body">
+          <h3>Schoko-Drip Torte</h3>
+          <p>Saftig, schokoladig, mit Drip & Deko nach Wunsch.</p>
+          <div class="meta">
+            <span class="price">ab 39€</span>
+            <span class="mini-tag">Torte</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="torten">
+        <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1200&q=80');"></div>
+        <div class="body">
+          <h3>Erdbeer-Sahne Torte</h3>
+          <p>Fruchtig & cremig – perfekt für Frühling & Sommer.</p>
+          <div class="meta">
+            <span class="price">ab 35€</span>
+            <span class="mini-tag">Torte</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="torten">
+        <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=1200&q=80');"></div>
+        <div class="body">
+          <h3>Red Velvet Torte</h3>
+          <p>Fein, rot, mit cremigem Frosting – ein Klassiker.</p>
+          <div class="meta">
+            <span class="price">ab 42€</span>
+            <span class="mini-tag">Torte</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="torten">
+        <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=1200&q=80');"></div>
+        <div class="body">
+          <h3>Fruchtige Naked Cake</h3>
+          <p>Elegant, leicht – mit frischen Früchten & Beeren.</p>
+          <div class="meta">
+            <span class="price">ab 45€</span>
+            <span class="mini-tag">Torte</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Kuchen -->
+      <article class="card" data-cat="kuchen">
+        <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1509440159598-8b8f5a7b7a1d?auto=format&fit=crop&w=1200&q=80');"></div>
+        <div class="body">
+          <h3>Käsekuchen</h3>
+          <p>Cremig, zart – auf Wunsch mit Früchten oder Schoko.</p>
+          <div class="meta">
+            <span class="price">ab 22€</span>
+            <span class="mini-tag">Kuchen</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="kuchen">
+        <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=80');"></div>
+        <div class="body">
+          <h3>Zitronenkuchen</h3>
+          <p>Frisch & saftig – mit Glasur und Zitronen-Zeste.</p>
+          <div class="meta">
+            <span class="price">ab 18€</span>
+            <span class="mini-tag">Kuchen</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="kuchen">
+        <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=1200&q=80');"></div>
+        <div class="body">
+          <h3>Schokokuchen</h3>
+          <p>Intensiv schokoladig – mit optionaler Ganache.</p>
+          <div class="meta">
+            <span class="price">ab 20€</span>
+            <span class="mini-tag">Kuchen</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="kuchen">
+        <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1601000938259-9e92002320b3?auto=format&fit=crop&w=1200&q=80');"></div>
+        <div class="body">
+          <h3>Karottenkuchen</h3>
+          <p>Saftig mit Nüssen – optional mit Frischkäse-Creme.</p>
+          <div class="meta">
+            <span class="price">ab 21€</span>
+            <span class="mini-tag">Kuchen</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Kekse -->
+      <article class="card" data-cat="kekse">
+        <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=1200&q=80');"></div>
+        <div class="body">
+          <h3>Butterkekse</h3>
+          <p>Goldbraun, zart – perfekt zum Kaffee oder Tee.</p>
+          <div class="meta">
+            <span class="price">ab 8€</span>
+            <span class="mini-tag">Kekse</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="kekse">
+        <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1541783245831-57d6fb0926d3?auto=format&fit=crop&w=1200&q=80');"></div>
+        <div class="body">
+          <h3>Schoko-Cookies</h3>
+          <p>Soft & chunky – mit vielen Schoko-Stücken.</p>
+          <div class="meta">
+            <span class="price">ab 10€</span>
+            <span class="mini-tag">Kekse</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="kekse">
+        <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=1200&q=80');"></div>
+        <div class="body">
+          <h3>Vanille Kipferl</h3>
+          <p>Feine Vanille – besonders beliebt in der Winterzeit.</p>
+          <div class="meta">
+            <span class="price">ab 9€</span>
+            <span class="mini-tag">Kekse</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="kekse">
+        <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1608198093002-ad4e005484ec?auto=format&fit=crop&w=1200&q=80');"></div>
+        <div class="body">
+          <h3>Macarons</h3>
+          <p>Bunt, edel – verschiedene Füllungen möglich.</p>
+          <div class="meta">
+            <span class="price">ab 14€</span>
+            <span class="mini-tag">Kekse</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Cupcakes -->
+      <article class="card" data-cat="cupcakes">
+        <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1509440159598-8b8f5a7b7a1d?auto=format&fit=crop&w=1200&q=80');"></div>
+        <div class="body">
+          <h3>Cupcakes Classic</h3>
+          <p>Vanille/Schoko – mit hübschem Topping & Deko.</p>
+          <div class="meta">
+            <span class="price">ab 2,80€</span>
+            <span class="mini-tag">Cupcakes</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="cupcakes">
+        <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=1200&q=80');"></div>
+        <div class="body">
+          <h3>Beeren Cupcakes</h3>
+          <p>Fruchtig & cremig – mit Himbeeren oder Blaubeeren.</p>
+          <div class="meta">
+            <span class="price">ab 3,20€</span>
+            <span class="mini-tag">Cupcakes</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Desserts -->
+      <article class="card" data-cat="desserts">
+        <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1541976076758-347942db1973?auto=format&fit=crop&w=1200&q=80');"></div>
+        <div class="body">
+          <h3>Tiramisu im Becher</h3>
+          <p>Cremig, Kaffee-Note – ideal für Feiern.</p>
+          <div class="meta">
+            <span class="price">ab 4,50€</span>
+            <span class="mini-tag">Dessert</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="desserts">
+        <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1511910849309-0dffb878b78c?auto=format&fit=crop&w=1200&q=80');"></div>
+        <div class="body">
+          <h3>Panna Cotta</h3>
+          <p>Fein & leicht – mit Fruchtspiegel nach Wunsch.</p>
+          <div class="meta">
+            <span class="price">ab 4,00€</span>
+            <span class="mini-tag">Dessert</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Bestellen -->
+  <section id="bestellen" class="wrap">
+    <div class="section-head">
+      <h2>Bestellanfrage</h2>
+      <div class="sub">
+        Ohne Zahlung: Du schickst uns deine Anfrage, wir bestätigen Preis & Termin.
+        (Wenn du später PayPal willst, kann ich es dir einbauen.)
+      </div>
+    </div>
+
+    <div class="contact">
+      <div class="panel">
+        <strong>So funktioniert’s</strong>
+        <p style="margin:8px 0 0; color:var(--muted); font-size:13px;">
+          1) Wähle Produkt/Kategorie<br>
+          2) Schreibe Datum, Größe, Geschmack, Deko-Wunsch<br>
+          3) Senden → wir melden uns zurück
+        </p>
+
+        <div class="field">
+          <label>Produkt / Kategorie</label>
+          <input id="prod" placeholder="z.B. Schoko-Drip Torte, Butterkekse, ..." />
+        </div>
+        <div class="field">
+          <label>Datum / Abholung</label>
+          <input id="date" placeholder="z.B. 15.01.2026" />
+        </div>
+        <div class="field">
+          <label>Details</label>
+          <textarea id="details" placeholder="Größe (cm), Geschmack, Deko, Allergene-Hinweise, Anzahl, Lieferung/Abholung..."></textarea>
+        </div>
+
+        <div class="cta-row" style="margin-top:12px;">
+          <a class="btn primary" id="mailBtn" href="#">📧 Anfrage per E-Mail senden</a>
+          <a class="btn" id="copyBtn" href="javascript:void(0)">📋 Text kopieren</a>
+        </div>
+
+        <p style="margin:10px 0 0; color:var(--muted); font-size:12px;">
+          Hinweis: Der E-Mail-Button öffnet dein Mail-Programm. Du kannst auch einfach den Text kopieren.
+        </p>
+      </div>
+
+      <div class="panel" id="kontakt">
+        <strong>Kontakt</strong>
+        <p style="margin:8px 0 0; color:var(--muted); font-size:13px;">
+          <b>Inhaberinnen:</b> Carla Ciuflea & Ramona Ciuflea<br>
+          <b>Telefon/WhatsApp:</b> 0176 00000000<br>
+          <b>E-Mail:</b> info@carla-ramona-kuchen.de<br>
+          <b>Ort:</b> (hier deinen Ort eintragen)
+        </p>
+
+        <div class="info" style="grid-template-columns:1fr; margin-top:12px;">
+          <div class="box">
+            <strong>🖊️ So bearbeitest du die Seite</strong>
+            <span>
+              Datei heißt <b>index.html</b>. Öffnen → Text im Code ändern (Namen, Preise, Kontakt, Produkte, Bilder).
+              Funktioniert auf iPhone/iPad/Mac – auch in Safari.
+            </span>
+          </div>
+          <div class="box">
+            <strong>🖼️ Eigene Bilder einsetzen</strong>
+            <span>
+              Ersetze in den Karten die Bild-URL (im <b>background-image:url(...)</b>).
+              Du kannst später auch lokale Bilder nutzen (z.B. Ordner „bilder/“).
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="wrap footer">
+    <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+      <div>© 2025–2026 Carla Ciuflea & Ramona Ciuflea</div>
+      <div>
+        <a class="pill" href="#top">↑ Nach oben</a>
+      </div>
+    </div>
+    <div style="margin-top:10px; color:var(--muted); font-size:12px;">
+      Optional (wenn du willst): Impressum / Datenschutz / AGB – kann ich dir direkt als Seitenabschnitt hinzufügen.
+    </div>
+  </footer>
+
+  <script>
+    // Filter
+    const chips = Array.from(document.querySelectorAll(".chip"));
+    const cards = Array.from(document.querySelectorAll(".card"));
+
+    function setActive(filter){
+      chips.forEach(c => c.classList.toggle("active", c.dataset.filter === filter));
+      cards.forEach(card => {
+        const cat = card.dataset.cat;
+        card.style.display = (filter === "all" || filter === cat) ? "" : "none";
+      });
+    }
+
+    document.getElementById("filters").addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if(!chip) return;
+      setActive(chip.dataset.filter);
+    });
+
+    // Bestellanfrage -> mailto + copy
+    const prod = document.getElementById("prod");
+    const date = document.getElementById("date");
+    const details = document.getElementById("details");
+    const mailBtn = document.getElementById("mailBtn");
+    const copyBtn = document.getElementById("copyBtn");
+
+    function buildText(){
+      const p = prod.value.trim() || "-";
+      const d = date.value.trim() || "-";
+      const det = details.value.trim() || "-";
+      return `Hallo Carla & Ramona,\n\nich möchte gerne anfragen:\n\nProdukt/Kategorie: ${p}\nDatum/Abholung: ${d}\nDetails: ${det}\n\nVielen Dank!\n`;
+    }
+
+    function updateMailto(){
+      const subject = encodeURIComponent("Bestellanfrage – Kuchen/Torten/Kekse");
+      const body = encodeURIComponent(buildText());
+      // <- HIER deine E-Mail einsetzen:
+      mailBtn.href = `mailto:info@carla-ramona-kuchen.de?subject=${subject}&body=${body}`;
+    }
+
+    [prod, date, details].forEach(el => el.addEventListener("input", updateMailto));
+    updateMailto();
+
+    copyBtn.addEventListener("click", async () => {
+      try{
+        await navigator.clipboard.writeText(buildText());
+        copyBtn.textContent = "✅ Kopiert!";
+        setTimeout(()=> copyBtn.textContent = "📋 Text kopieren", 1400);
+      }catch(e){
+        alert("Kopieren hat nicht geklappt. Markiere den Text im Formular und kopiere manuell.");
+      }
+    });
+  </script>
+</body>
+</html>
